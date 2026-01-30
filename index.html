@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For my Baby <3 </title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #ffd6eb, #ffc1e3, #ffb3d9);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .panda {
+      position: fixed;
+      font-size: 64px;
+      z-index: 1;
+      animation: pandaFloat 6s ease-in-out infinite;
+      opacity: 0.9;
+    }
+    .panda.left { left: 10px; bottom: 20vh; }
+    .panda.right { right: 10px; bottom: 25vh; animation-delay: 1.5s; }
+
+    @keyframes pandaFloat {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-20px) rotate(4deg); }
+    }
+
+    .petal {
+      position: fixed;
+      top: -10vh;
+      font-size: 20px;
+      animation: petalFall linear infinite;
+      opacity: 0.85;
+      z-index: 0;
+      filter: blur(0.2px);
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .heart {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(110vh) scale(0.8); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+    }
+
+    .container {
+      background: rgba(255,255,255,0.95);
+      border-radius: 32px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(255,90,150,0.3);
+      border: 3px solid rgba(255,182,213,0.7);
+      backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 5;
+      animation: popIn 1s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1, h2 {
+      font-family: 'Dancing Script', cursive;
+      color: #ff4f9a;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2.6rem; }
+    h2 { font-size: 1.6rem; color: #ff6fb3; font-weight: 700; }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff6eb4, #ff85c2);
+      color: white;
+      box-shadow: 0 12px 30px rgba(255,90,150,0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      font-family: 'Quicksand', sans-serif;
+    }
+    button:hover {
+      transform: scale(1.12);
+      box-shadow: 0 16px 40px rgba(255,90,150,0.6);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .no { background: #ffe6f0; color: #ff5fa2; box-shadow: none; }
+    .hidden { display: none; }
+
+    .scroll-box {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff, #ffeaf3);
+      box-shadow: inset 0 0 15px rgba(255,120,170,0.2);
+    }
+
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 16px;
+      animation: sparkle 1s ease forwards;
+    }
+    @keyframes sparkle {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(2.2); }
+    }
+
+    .music {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.9);
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255,90,150,0.3);
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffb3d9;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(255,90,150,0.25);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="panda left" id="pandaLeft">🐼💗</div>
+  <div class="panda right" id="pandaRight">💗🐼</div>
+
+  <div class="music" onclick="toggleMusic()">🎶</div>
+
+  <div class="container" id="introBox">
+    <img src="yannah.png" alt="Yannah 💖" class="profile-pic" />
+    <h1>Hi Babyyy 💕</h1>
+    <p>This little website is my Valentine’s gift to you baby. It’s filled with my love, you may be far away from me, but my heart is always right there with you, baby. </p>
+       <p>Even though we’re apart, I hope this makes your heart smile as much as you make mine every day! </p>
+    <button id="startBtn">Tap for a surprise 🎀</button>
+  </div>
+
+  <div class="container hidden" id="questionBox">
+    <h2>Will you be my Valentine? 💌</h2>
+    <div class="buttons">
+      <button onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn" onclick="sayNo()">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="yesBox">
+    <h1>yiiipieeey you saiddd yess baby hehehe 💞</h1>
+    <p id="typeText"></p>
+    <div class="scroll-box">
+      <p>baby, loving you even if we're miles apart is the best thing that happened in my life. you've given me something i didn't know i needed, something that makes me feel truly alive. <p> With you baby love just feels easy, like i'm coming home. 
+        you've shown me what it means to be seen and chosen, to be loved in a way that changes everything. you help me to be better and to learn to be kind to myself and u love me harder on days where i don't even love myself. </p> <p>I love being loved by you and i soo love loving you baby.
+        To spending more special days with you, and making each other smile always. </p> <p>You'll always have me baby, even if the world is against us, even if the distance separates us, even if we don't communicate often, even if i get so sad because i cannot be with you, even at times of our fights,
+        i'll always be here and i won't leave.</p> Distance means nothing baby when u mean everything to me, I love you!!! <br><br>Advance Happy Valentine’s Day 💕</p>  <br><br><b> we'll have movie date in gmeet on valentines day baby!! with a movie of your choice ofcourse, after every errand or lakad natin. we'll make time at night to spend with each other before going to sleep or we could do anything u want as long as im with u, i can't wait to spend that evening with you my baby hehe mwa </b>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="Lauv - I Like Me Better [Official Audio] - Lauv.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let noScale = 1;
+    let musicOn = false;
+    const music = document.getElementById('bgMusic');
+
+    function toggleMusic() {
+      if (!musicOn) {
+        music.play().catch(() => console.log("User interaction needed to play music"));
+      } else {
+        music.pause();
+      }
+      musicOn = !musicOn;
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      revealQuestion();
+      if (!musicOn) toggleMusic();
+    });
+
+    function revealQuestion() {
+      document.getElementById('introBox').classList.add('hidden');
+      document.getElementById('questionBox').classList.remove('hidden');
+    }
+
+    function sayYes() {
+      document.getElementById('questionBox').classList.add('hidden');
+      document.getElementById('yesBox').classList.remove('hidden');
+      confettiBurst();
+      typeWriter();
+      heartRain();
+      if (navigator.vibrate) navigator.vibrate([200,100,200]);
+    }
+
+    function sayNo() {
+      const btn = document.getElementById('noBtn');
+      const yesBtn = document.querySelector('.buttons button:first-child');
+
+      noScale -= 0.08;
+      btn.style.transform = `scale(${noScale}) translate(${Math.random()*220-110}px, ${Math.random()*160-80}px)`;
+      yesBtn.style.transform = `scale(${1.2 + (1-noScale)})`;
+
+      spawnPandas(2);
+      if (navigator.vibrate) navigator.vibrate(80);
+      if (noScale < 0.55) btn.innerText = 'Pleaseee 🥺';
+    }
+
+    function spawnPandas(count=1) {
+      for (let i=0;i<count;i++){
+        const p=document.createElement('div');
+        p.className='panda';
+        p.style.fontSize=`${40+Math.random()*30}px`;
+        p.style.left=`${Math.random()*90}vw`;
+        p.style.bottom=`${10+Math.random()*40}vh`;
+        p.style.animation=`pandaFloat ${4+Math.random()*3}s ease-in-out infinite`;
+        p.style.opacity=0.8+Math.random()*0.2;
+        p.innerText=['🐼💗','💗🐼','🐼💖'][Math.floor(Math.random()*3)];
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),8000);
+      }
+    }
+
+
+    function confettiBurst(){
+      for(let i=0;i<40;i++){
+        const c=document.createElement('div');
+        c.innerText=['💖','💗','💕','💘','🎀'][Math.floor(Math.random()*5)];
+        c.style.position='absolute';
+        c.style.left=Math.random()*100+'vw';
+        c.style.top='-10px';
+        c.style.fontSize='22px';
+        c.style.animation='floatUp 3s linear';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+      }
+    }
+
+    document.addEventListener('mousemove', e=>{
+      const s=document.createElement('div');
+      s.className='sparkle';
+      s.innerText=['✨','🌸','💫','🎀'][Math.floor(Math.random()*4)];
+      s.style.left=e.pageX+'px';
+      s.style.top=e.pageY+'px';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),1000);
+    });
+
+    function heartRain(){ for(let i=0;i<25;i++) createHeart(); }
+    function createHeart(){
+      const h=document.createElement('div');
+      h.className='heart';
+      h.innerText=['❤️','💖','💗','💕','🎀'][Math.floor(Math.random()*5)];
+      h.style.left=Math.random()*100+'vw';
+      h.style.fontSize=18+Math.random()*12+'px';
+      h.style.animationDuration=4+Math.random()*3+'s';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),7000);
+    }
+
+    function createPetal(){
+      const p=document.createElement('div');
+      p.className='petal';
+      p.innerText=['🌸','🎀','💮','💗'][Math.floor(Math.random()*4)];
+      p.style.left=Math.random()*100+'vw';
+      p.style.fontSize=14+Math.random()*18+'px';
+      p.style.animationDuration=6+Math.random()*6+'s';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),12000);
+    }
+
+    setInterval(createHeart,350);
+    setInterval(createPetal,500);
+  </script>
+
+</body>
+</html>
